@@ -6,5 +6,9 @@ The current status of the project is complete. All major coding has been complet
 
 Main branch is the most up to date branch. 
 
+To preview the production build locally, run `npm run build` and open
+`dist/index.html` with Live Server (or run `npm run preview`). Build asset
+paths are relative so the same output can be served from a subdirectory.
+
 Release Notes (Code Milestone 4):
 This project is basically complete. We have added more depth to the pages and all yaml files interact correctly and show the proper videos. The goals page has been formatted How Professor Ricks wants with the current day being in the rightmost column. Currently the project is complete in almost every way. The only things that might change are some of the videos, just to have more options in what to have instead of the placeholder videos that are there now.

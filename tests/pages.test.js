@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import yaml from 'js-yaml'
 
@@ -44,5 +44,13 @@ for (const page of pages) {
 
 // Check if the website builds without errors
 execSync('npm run build', { stdio: 'inherit' })
+
+const builtHtml = readFileSync('dist/index.html', 'utf8')
+for (const attribute of ['src', 'href']) {
+  const asset = builtHtml.match(new RegExp(`${attribute}="(\\./assets/[^"]+)"`))
+  if (!asset || !existsSync('dist/' + asset[1])) {
+    throw new Error('Built index.html must reference an existing relative ' + attribute + ' asset')
+  }
+}
 
 console.log('All checks passed!')
